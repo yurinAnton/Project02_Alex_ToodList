@@ -90,5 +90,15 @@ public class TodoController {
 		return "redirect:/";
 	}
 
+//	@PostMapping("/update/{id}")
+//	public String updateItem(@PathVariable Long id,
+//							 @RequestParam String title,
+//							 @RequestParam("updateDescription") String updateDescription
+//	) {
+//		TodoItem updated = new TodoItem(id, title, updateDescription);
+//		todoService.update(id, updated);
+//		return "redirect:/";
+//	}
+
 
 }
