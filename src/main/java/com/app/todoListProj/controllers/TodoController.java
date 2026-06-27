@@ -1,24 +1,18 @@
 package com.app.todoListProj.controllers;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import com.app.todoListProj.services.TodoService;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import com.app.todoListProj.model.TodoItem;
-import com.app.todoListProj.repositories.TodoItemRepository;
 
 
 @Controller
+@RequestMapping("/")
 public class TodoController {
 	
 
@@ -60,7 +54,7 @@ public class TodoController {
 	
 	@PostMapping("/search")
 	public String searchItem(@RequestParam("searchTerm") String searchTerm, Model model) {
-		List<TodoItem> allTodos = List.of(todoService.findItem(searchTerm));
+		List<TodoItem> allTodos = List.of(todoService.searchAllItems(searchTerm));
 		List<TodoItem> searchResults = new ArrayList<>();
 		
 		for(TodoItem item:allTodos){
@@ -74,12 +68,27 @@ public class TodoController {
 		
 		return "index";
 	}
-	
 
-//	@Override
-//	public void run(String... args) throws Exception {
-//		todoRepository.save(new TodoItem("Task1", "Description making coffe1"));
-//		todoRepository.save(new TodoItem("Task2", "Description making coffe2"));
-//	}
+	@GetMapping("/edit/{id}")
+	public String edit(@PathVariable Long id, Model model) {
+		TodoItem todo = todoService.getAllTodos()
+				.stream()
+				.filter(t -> t.getId().equals(id))
+				.findFirst()
+				.orElse(null);
+		model.addAttribute("todo", todo);
+		return "edit";
+	}
+
+	@PostMapping("/update/{id}")
+	public String updateItem(@PathVariable Long id,
+							 @RequestParam String title,
+							 @RequestParam("updateDescription") String updateDescription
+							 ) {
+		TodoItem updated = new TodoItem(id, title, updateDescription);
+		todoService.update(id, updated);
+		return "redirect:/";
+	}
+
 
 }

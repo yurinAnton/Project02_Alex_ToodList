@@ -3,6 +3,7 @@ package com.app.todoListProj.model;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.UniqueConstraint;
 
 
 @Entity
@@ -15,13 +16,7 @@ public class TodoItem {
 	private String description;
 	
 
-	public TodoItem() {
-	}
-
-	public TodoItem(String title, String description) {
-		this.title = title;
-		this.description = description;
-	}
+	public TodoItem() {}
 
 	public TodoItem(Long id, String title, String description) {
 		this.id = id;
