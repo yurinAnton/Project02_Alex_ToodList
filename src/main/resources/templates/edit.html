@@ -11,8 +11,8 @@
 
     <h2 class="mb-4 text-center">Update Page</h2>
 
-    <form th:action="@{/static}" method="get">
-        <a th:href="@{/static}" class="link-primary text-decoration-none link-underline-opacity-0 link-underline-opacity-75-hover">
+    <form th:action="@{/}" method="get">
+        <a th:href="@{/}" class="link-primary text-decoration-none link-underline-opacity-0 link-underline-opacity-75-hover">
             < Back ot Home
         </a>
     </form>
@@ -26,8 +26,9 @@
         <hr>
 
         <form th:action="@{/update/{id}(id=${todo.id})}" method="post" class="form-check d-flex justify-content-between align-items-center">
-                <input type="text" placeholder="Insert description for updating" class="form-control" name="updateDescription" th:value="${updateDescription}">
-                <button type="submit" class="btn btn-outline-secondary btn-item">Done</button>
+            <input type="text" placeholder="Insert description for updating" class="form-control input-update" name="updateDescription" th:value="${updateDescription}">
+            <button type="submit" class="btn btn-outline-secondary btn-item">Done</button>
+            <input type="text" th:field="${todo.title}" class="invisible">
         </form>
 
     </div>
@@ -37,6 +38,9 @@
 
 </body>
 <style>
+    .invisible{
+        display: none;
+    }
     .btn-item {
         margin-left: 10px;
         height: 38px;
