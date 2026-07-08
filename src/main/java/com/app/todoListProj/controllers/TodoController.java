@@ -21,6 +21,13 @@ public class TodoController {
 	public TodoController( TodoService todoService) {
         this.todoService = todoService;
     }
+	
+	@GetMapping("/getAllTodos")
+	public String getAllTodos() {
+		List<TodoItem> allTodos = todoService.getAllTodos();
+		allTodos.toString();
+		return "index";
+	}
 
 	@GetMapping
 	public String getIndex(Model model) {
