@@ -11,16 +11,16 @@
 
 <div class="container mt-5">
 	
-<h2 class="mb-4 text-center">Todo List</h2>
+<h2 class="mb-4 text-center">Todo List from DB</h2>
 
-<form th:action="@{/}" method="get">
-    <a th:href="@{/}" class="link-primary text-decoration-none link-underline-opacity-0 link-underline-opacity-75-hover">
+<form th:action="@{/db/getTodosDB}" method="get">
+    <a th:href="@{/db/getTodosDB}" class="link-primary text-decoration-none link-underline-opacity-0 link-underline-opacity-75-hover">
 		< Back ot Home
 	</a>
 </form>
 
 <div class="management-box">
-	<form th:action="@{/add}" th:object="${newTodo}" method="post">
+	<form th:action="@{/db/add}" th:object="${newTodo}" method="post">
 		<div class="input-group mb-3">
 			<input type="text" th:field="*{title}" placeholder="Insert task title" class="form-control">
 			<input type="text" th:field="*{description}" placeholder="Insert task description" class="form-control">
@@ -28,7 +28,7 @@
 		</div>
 	</form>
 	
-	<form th:action="@{/search}" method="post" class="mb-3">
+	<form th:action="@{/db/search}" method="post" class="mb-3">
 		<div class="input-group mb-3">
 			<input type="text" placeholder="Insert task title for searching" class="form-control" name="searchTerm" th:value="${searchTerm}">
 			<button type="submit" class="btn btn-outline-secondary">Search</button>
@@ -36,11 +36,12 @@
 	</form>
 
 	
-	<form th:action="@{/removeAll}" method="post" class="text-center mb-4">
+	<form th:action="@{/db/removeAll}" method="post" class="text-center mb-4">
 			<button type="submit" class="btn btn-sm btn-danger">Remove All Tasks</button>
 	</form>
 </div>
 
+<!--
 	<ul class="list-group">
 		<li th:each="item:${allTodos}" class="list-group-item d-flex justify-content-between align-items-center">
 			<div class="form-check d-flex align-items-center">
@@ -59,7 +60,7 @@
 		</li>
 	</ul>
 
-
+	-->
 </div>
 
 

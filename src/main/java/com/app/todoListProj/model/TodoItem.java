@@ -23,11 +23,17 @@ public class TodoItem {
 		this.title = title;
 		this.description = description;
 	}
+	
+	public TodoItem(String title, String description) {
+		this.title = title;
+		this.description = description;
+	}
 
 	public Long getId() {
 		return id;
 	}
 	public void setId(Long id) {this.id = id;}
+	
 	public String getTitle() {
 		return title;
 	}
@@ -39,6 +45,11 @@ public class TodoItem {
 	}
 	public void setDescription(String description) {
 		this.description = description;
+	}
+
+	@Override
+	public String toString() {
+		return "TodoItem [id=" + id + ", title=" + title + ", description=" + description + "]";
 	}
 	
 	

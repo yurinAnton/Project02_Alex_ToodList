@@ -3,6 +3,7 @@ package com.app.todoListProj.controllers;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.app.todoListProj.services.ServiceDB;
 import com.app.todoListProj.services.TodoService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,51 +13,42 @@ import com.app.todoListProj.model.TodoItem;
 
 
 @Controller
-@RequestMapping("/")
-public class TodoController {
+@RequestMapping("/file")
+public class TodoControllerFromFile {
 	
-
 	private final TodoService todoService;
 	
-	public TodoController( TodoService todoService) {
-        this.todoService = todoService;
-    }
+	public TodoControllerFromFile(TodoService todoService) {
+		this.todoService = todoService;
+	}
 	
-	@GetMapping("/getAllTodos")
-	public String getAllTodos() {
-		List<TodoItem> allTodos = todoService.getAllTodos();
-		allTodos.toString();
-		return "index";
+	@GetMapping("/getTodosFile")
+	public String getAllTodos(Model model) {
+		List<TodoItem> todos = todoService.getAllTodos();
+		model.addAttribute("allTodos", todos);
+		model.addAttribute("newTodo", new TodoItem());
+		return "indexFl";
 	}
 
-	@GetMapping
-	public String getIndex(Model model) {
-		List<TodoItem> allTodos = todoService.getAllTodos();
-		model.addAttribute("allTodos", allTodos);
-		model.addAttribute("newTodo", new TodoItem());
-		
-		return "index";
-	}
-	
 	@PostMapping("/add")
 	public String add(@ModelAttribute TodoItem todoItem) {
 		if(todoItem.getDescription().isEmpty() && todoItem.getTitle().isEmpty()) {
-			return "index";
+			return "indexFl";
 		}
 		todoService.create(todoItem);
-		return "redirect:/";
+		return "redirect:/file/getTodosFile";
 	}
 	
 	@PostMapping("/delete/{id}")
 	public String deleteItem(@PathVariable("id") Long id) {
 		todoService.delete(id);
-		return "redirect:/";
+		return "redirect:/file/getTodosFile";
 	}
 	
 	@PostMapping("/removeAll")
 	public String removeAllItems() {
 		todoService.deleteAll();
-		return "redirect:/";
+		return "redirect:/file/getTodosFile";
 	}
 	
 	@PostMapping("/search")
@@ -94,8 +86,9 @@ public class TodoController {
 							 ) {
 		TodoItem updated = new TodoItem(id, title, updateDescription);
 		todoService.update(id, updated);
-		return "redirect:/";
+		return "redirect:/file/getTodosFile";
 	}
 
+	
 
 }
