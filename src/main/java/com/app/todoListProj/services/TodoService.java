@@ -1,6 +1,7 @@
 package com.app.todoListProj.services;
 
 import com.app.todoListProj.model.TodoItem;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -11,16 +12,25 @@ import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class TodoService {
-        @Value("${todo.file.path}")
-        private String filePath;
+//        @Value("${todo.file.path}")
+//        private String filePath;
 
-    private final String FILE_PATH = "todos.csv";
-    private final AtomicLong counter = new AtomicLong(0);
+    public String FILE_PATH = "todos.csv";
+    private final AtomicLong counter = new AtomicLong(1);
+
+    public TodoService() {}
+    public TodoService(String filePath) {
+        this.FILE_PATH = filePath;
+    }
+
+    public void setPath(String FILE_PATH) {
+        this.FILE_PATH = FILE_PATH;
+    }
 
     public List<TodoItem> getAllTodos() {
         List<TodoItem> list = new ArrayList<>();
 
-        try(BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+        try(BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))) {
             String line;
             while((line = reader.readLine()) != null) {
                 String[] parts = line.split(",");
@@ -39,7 +49,7 @@ public class TodoService {
     }
 
     public TodoItem create(TodoItem todo) {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filePath, true))) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_PATH, true))) {
             todo.setId(counter.getAndIncrement());
             if (todo.getDescription().isEmpty()) {
                 todo.setDescription("empty");
@@ -68,11 +78,11 @@ public class TodoService {
         }
     }
 
-    public TodoItem findItem(String searchTerm) {
+    public TodoItem searchAllItems(String searchTitle) {
         List<TodoItem> todos = getAllTodos();
         TodoItem finded = null;
         for (TodoItem t : todos) {
-            if (t.getTitle().contains(searchTerm)) {
+            if (t.getTitle().contains(searchTitle)) {
                 finded = t;
             }
         }
@@ -83,7 +93,6 @@ public class TodoService {
         List<TodoItem> todos = getAllTodos();
         for (TodoItem t : todos) {
             if (t.getId().equals(id)) {
-                t.setTitle(updated.getTitle());
                 t.setDescription(updated.getDescription());
             }
         }
@@ -91,8 +100,9 @@ public class TodoService {
         return updated;
     }
 
+
     private void rewriteFile(List<TodoItem> todos) {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filePath))) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_PATH))) {
             for (TodoItem t : todos) {
                 bw.write(t.getId() + "," + t.getTitle() + "," + t.getDescription());
                 bw.newLine();
